@@ -1,7 +1,7 @@
 import operator
 import random
 
-operation = "+"
+operation = ""
 amount_of_questions = 5
 
 min = 1
@@ -13,7 +13,7 @@ def main():
     while True:
         print("Available operations: (+), (-).")
 
-        operation = input("What operation do you like to do?")
+        operation = input("What operation do you like to do? ")
 
         if operation in available_operations:
             break
@@ -22,20 +22,24 @@ def main():
 
 
 def calculate(operation):
-    if operation == "+":
-        for i in range(1, amount_of_questions + 1):
+    for i in range(1, amount_of_questions + 1):
+
+        while True:
             first_element = random.randint(min, max)
             second_element = random.randint(min, max)
 
             expected_result = available_operations[operation](first_element, second_element)
 
-            print(f"{first_element} + {second_element}")
-            print(f"Attempt {i}")
+            if expected_result > 0:
+                break
 
-            while True:
-                answer = int(input("What is the answer? "))
-                if answer == expected_result:
-                    break
+        print(f"{first_element} {operation} {second_element}")
+        print(f"Attempt {i}")
+
+        while True:
+            answer = int(input("What is the answer? "))
+            if answer == expected_result:
+                break
 
 
 if __name__ == "__main__":

@@ -7,11 +7,11 @@ amount_of_questions = 5
 min = 1
 max = 9
 
-available_operations = {"+": operator.add, "-": operator.sub}
+available_operations = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv}
 
 def main():
     while True:
-        print("Available operations: (+), (-).")
+        print("Available operations: (+), (-), (*), (/).")
 
         operation = input("What operation do you like to do? ")
 
@@ -30,7 +30,13 @@ def calculate(operation):
 
             expected_result = available_operations[operation](first_element, second_element)
 
-            if expected_result > 0:
+            result_type = type(expected_result)
+            is_int = False
+
+            if result_type == float:
+               is_int = int(str(expected_result).split('.')[1]) == 0
+
+            if expected_result > 0 and is_int:
                 break
 
         print(f"{first_element} {operation} {second_element}")

@@ -1,7 +1,6 @@
 import operator
 import random
 
-operation = ""
 amount_of_questions = 5
 
 min = 1

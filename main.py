@@ -1,5 +1,6 @@
 import operator
 import random
+import sys
 
 amount_of_questions = 5
 
@@ -12,7 +13,10 @@ def main():
     while True:
         print("Available operations: (+), (-), (*), (/).")
 
-        operation = input("What operation do you like to do? ")
+        operation = input("What operation do you like to do? \n type 'exit' to leave: ")
+
+        if operation == "exit":
+            sys.exit()
 
         if operation in available_operations:
             break

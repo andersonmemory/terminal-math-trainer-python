@@ -46,6 +46,7 @@ def calculate(operation):
             if answer == expected_result:
                 break
 
+    main()
 
 if __name__ == "__main__":
     main()
